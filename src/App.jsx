@@ -1,13 +1,31 @@
 import Header from "./components/Header";
 import ListadoPacientes from "./components/ListadoPacientes";
 import Formulario from "./components/Formulario";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 
+const STORAGE_KEY = 'pacientes';
+
 function App() {
-  const [pacientes, setPacientes] = useState([]);
+  const [pacientes, setPacientes] = useState(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : [];
+    } catch (error) {
+      console.error('Error al leer localStorage', error);
+      return [];
+    }
+  });
   const [pacienteEditando, setPacienteEditando] = useState(null);
   const [busqueda, setBusqueda] = useState("");
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pacientes));
+    } catch (error) {
+      console.error('Error al guardar en localStorage', error);
+    }
+  }, [pacientes]);
 
   const agregarPaciente = (paciente) => {
     if (pacienteEditando) {
