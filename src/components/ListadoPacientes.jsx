@@ -1,5 +1,6 @@
 import React from 'react'
 import Paciente from './Paciente'
+import { generarReportePDF } from '../utils/generarPDF'
 
 const ListadoPacientes = ({pacientes, setBusqueda, busqueda, setPacienteEditando, eliminarPaciente}) => {
 
@@ -17,7 +18,7 @@ const ListadoPacientes = ({pacientes, setBusqueda, busqueda, setPacienteEditando
         </p>
       </div>
 
-      <div className="relative mb-6">
+      <div className="relative mb-4">
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -40,6 +41,19 @@ const ListadoPacientes = ({pacientes, setBusqueda, busqueda, setPacienteEditando
             </svg>
           </button>
         )}
+      </div>
+
+      <div className="mb-4">
+        <button
+          onClick={() => generarReportePDF(pacientes)}
+          disabled={pacientes.length === 0}
+          className="w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-md"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Generar reporte PDF
+        </button>
       </div>
 
       {pacientes.length === 0 ? (

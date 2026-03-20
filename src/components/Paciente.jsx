@@ -1,16 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
+import Modal from "./Modal";
 
 const Paciente = ({ paciente, setPacienteEditando, eliminarPaciente }) => {
   const { id, nombre, propietario, email, fecha, sintomas } = paciente;
+  const [eliminando, setEliminando] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
+  // IA: Copilot sugirió usar CSS transition para animación fade-out
+  // en lugar de librería externa, aprovechando clases de Tailwind existentes
   const handleEliminar = () => {
-    if (confirm("¿Estás seguro de eliminar este paciente?")) {
+    setEliminando(true);
+    setTimeout(() => {
       eliminarPaciente(id);
-    }
+    }, 300);
+  };
+
+  const handleConfirmEliminar = () => {
+    setShowModal(false);
+    handleEliminar();
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100">
+    <div className={`bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 ${eliminando ? 'opacity-0 scale-95' : ''}`}>
       <div className="bg-gradient-to-r from-indigo-50 to-purple-50 px-6 py-4 border-b border-gray-100">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center">
@@ -86,7 +97,7 @@ const Paciente = ({ paciente, setPacienteEditando, eliminarPaciente }) => {
           Editar
         </button>
         <button
-          onClick={handleEliminar}
+          onClick={() => setShowModal(true)}
           className="flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2 rounded-lg hover:bg-red-600 hover:text-white transition-all font-medium text-sm border border-red-200 hover:border-red-600"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -95,6 +106,14 @@ const Paciente = ({ paciente, setPacienteEditando, eliminarPaciente }) => {
           Eliminar
         </button>
       </div>
+
+      <Modal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onConfirm={handleConfirmEliminar}
+        title="Confirmar eliminación"
+        message={`¿Estás seguro de eliminar a ${nombre}? Esta acción no se puede deshacer desde aquí.`}
+      />
     </div>
   );
 };
